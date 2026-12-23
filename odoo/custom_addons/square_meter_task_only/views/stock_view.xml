@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="stock_move_view" model="ir.ui.view">
+        <field name="name">stock.move.square.meter</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='move_ids_without_package']/tree/field[@name='product_uom_qty']"  position="after">
+
+                <field name="invoice_policy"
+                       column_invisible="1"/>
+
+                <field name = "calculated_by_square_meter"
+                       column_invisible="1"/>
+
+                <field name="width"
+                       string="Width"
+                       readonly="invoice_policy != 'delivery' or not calculated_by_square_meter"/>
+
+                <field name="height"
+                       string="Height"
+                       readonly="invoice_policy != 'delivery' or not calculated_by_square_meter"/>
+
+                <field name="square_meter"
+                       string="Square Meter"
+                       readonly="invoice_policy != 'delivery' or not calculated_by_square_meter"/>
+            </xpath>
+
+            <xpath expr="//field[@name='move_ids_without_package']/tree/field[@name='product_id']" position="after">
+
+               <field name="product_image_128" widget="image" options="{'size': [50, 50]}"/>
+
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

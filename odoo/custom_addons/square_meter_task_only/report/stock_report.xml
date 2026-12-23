@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_delivery_document_inherit_dims"
+              inherit_id="stock.report_delivery_document">
+
+
+        <!-- الهيد -->
+        <xpath expr="//table[@name='stock_move_table']//th[@name='th_sm_quantity']" position="after">
+            <th t-if="o.picking_type_code == 'outgoing'" class="text-center"><strong>Height</strong></th>
+            <th t-if="o.picking_type_code == 'outgoing'" class="text-center"><strong>Width</strong></th>
+            <th t-if="o.picking_type_code == 'outgoing'" class="text-center"><strong>Square Meter</strong></th>
+        </xpath>
+
+        <xpath expr="//table[@name='stock_move_table']/tbody/tr/td[last()]" position="after">
+            <td t-if="o.picking_type_code == 'outgoing'" class="text-center"><span t-field="move.height"/></td>
+            <td t-if="o.picking_type_code == 'outgoing'" class="text-center"><span t-field="move.width"/></td>
+            <td t-if="o.picking_type_code == 'outgoing'" class="text-center"><span t-field="move.square_meter"/></td>
+        </xpath>
+
+
+        <xpath expr="//table[@name='stock_move_table']/thead/tr/th[@name='th_sm_product']" position="after">
+           <th class="text-center">Image</th>
+
+       </xpath>
+
+       <xpath expr="//table[@name='stock_move_table']/tbody/tr/td[1]" position="after">
+         <td class="text-center">
+           <img t-if="move.product_image_128"
+             t-att-src="image_data_uri(move.product_image_128)"
+             style="max-height:60px; max-width:60px;"/>
+         </td>
+       </xpath>
+
+
+
+
+    </template>
+</odoo>

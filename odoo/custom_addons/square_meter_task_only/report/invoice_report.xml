@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_invoice_document_inherit_dims"
+              inherit_id="account.report_invoice_document">
+
+        <xpath expr="//table[@name='invoice_line_table']/thead/tr/th[last()]" position="after">
+            <th t-if="o.move_type in ('out_invoice', 'out_refund')" class="text-center"><strong>Height</strong></th>
+            <th t-if="o.move_type in ('out_invoice', 'out_refund')" class="text-center"><strong>Width</strong></th>
+            <th t-if="o.move_type in ('out_invoice', 'out_refund')" class="text-center"><strong>Square Meter</strong></th>
+        </xpath>
+
+        <xpath expr="//table[@name='invoice_line_table']/tbody//tr[not(contains(@class, 'o_subtotal'))]/td[last()]" position="after">
+            <td t-if="o.move_type in ('out_invoice', 'out_refund')" class="text-center"><span t-field="line.height"/></td>
+            <td t-if="o.move_type in ('out_invoice', 'out_refund')" class="text-center"><span t-field="line.width"/></td>
+            <td t-if="o.move_type in ('out_invoice', 'out_refund')" class="text-center"><span t-field="line.square_meter"/></td>
+        </xpath>
+
+        <xpath expr="//th[@name='th_description']" position="after">
+            <th class="text-center">Image</th>
+        </xpath>
+
+        <xpath expr="//td[@name='account_invoice_line_name']" position="after">
+
+          <td class="text-center">
+             <img t-if="line.product_image_128"
+                t-att-src="image_data_uri(line.product_image_128)"
+                style="max-height:60px; max-width:60px;"/>
+
+          </td>
+        </xpath>
+    </template>
+</odoo>

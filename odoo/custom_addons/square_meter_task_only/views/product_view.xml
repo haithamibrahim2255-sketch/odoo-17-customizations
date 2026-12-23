@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+
+    <record id="product_template_form_view_inherit_set" model="ir.ui.view">
+
+        <field name="name">product.template.form.inherit.set</field>
+
+        <field name="model">product.template</field>
+
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+
+        <field name="arch" type="xml">
+
+            <!-- Product Set Tab -->
+            <xpath expr="//notebook" position="inside">
+
+                <page
+                    string="Product Set"
+                    name="product_set_components"
+                    invisible="not is_set_product"
+                >
+
+                    <group>
+
+                        <field name="product_set_ids" editable="bottom">
+
+                            <tree editable="bottom">
+
+                                <field
+                                    name="component_id"
+                                    string="Product Name"
+                                    domain="[('sale_ok', '=', False), ('is_set_product', '=', False)]"
+                                />
+
+                                <field
+                                    name="quantity"
+                                    string="Quantity"
+                                />
+
+                            </tree>
+
+                        </field>
+
+                    </group>
+
+                </page>
+
+            </xpath>
+
+
+            <!-- Is Set Product Checkbox -->
+            <xpath expr="//div[@name='options']" position="inside">
+
+               <span class="d-inline-flex">
+                   <field name="is_set_product"/>
+                   <label for="is_set_product"/>
+               </span>
+
+              <span class="d-inline-flex">
+                  <field name="calculated_by_square_meter"/>
+                  <label for="calculated_by_square_meter"/>
+              </span>
+
+            </xpath>
+
+
+
+        </field>
+
+    </record>
+
+</odoo>
