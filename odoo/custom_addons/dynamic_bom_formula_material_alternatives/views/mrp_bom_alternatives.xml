@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mrp_bom_form_view_alternatives" model="ir.ui.view">
+        <field name="name">mrp.bom.form.alternatives</field>
+        <field name="model">mrp.bom</field>
+        <field name="inherit_id" ref="mrp.mrp_bom_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='bom_line_ids']/tree/field[@name='product_qty']" position="after">
+                <field name="allow_alternatives" width="110px" class="text-center"/>
+                <button name="action_open_alternatives_wizard" type="object"
+                        string="Add Alternatives"
+                        class="btn btn-sm btn-secondary mx-3 px-3 text-nowrap"
+                        invisible="not allow_alternatives or not id"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
